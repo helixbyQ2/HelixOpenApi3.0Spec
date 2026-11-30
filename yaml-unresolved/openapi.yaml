@@ -7003,7 +7003,7 @@ paths:
           $ref: '#/paths/~1card~1lock/post/responses/405'
         '429':
           $ref: '#/paths/~1card~1lock/post/responses/429'
-  /fee/GetByTag/{tag}:
+  /fee/getByTag/{tag}:
     get:
       tags:
         - Fee
