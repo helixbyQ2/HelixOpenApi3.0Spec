@@ -7003,23 +7003,22 @@ paths:
           $ref: '#/paths/~1card~1lock/post/responses/405'
         '429':
           $ref: '#/paths/~1card~1lock/post/responses/429'
-  /fee/getByCustomerTag/{customerFeeTag}:
+  /fee/GetByTag/{tag}:
     get:
       tags:
         - Fee
       summary: Get a fee record by customer fee tag
-      description: Retrieve the most recent fee lookup record for the given `customerFeeTag`.
+      description: Retrieve the most recent fee record for the given customer-supplied `tag`.
       externalDocs:
         url: https://docs.helix.q2.com/reference/feegetbycustomertag
       operationId: feeGetByCustomerTag
       parameters:
-        - name: customerFeeTag
+        - name: tag
           in: path
           required: true
           description: >-
-            Customer-facing tag used for fee lookup and correlation. The value
-            cannot be null, empty, or whitespace and has a maximum length of 128
-            characters.
+            Customer-supplied tag used to look up and correlate the fee. Cannot
+            be null, empty, or whitespace.
           schema:
             type: string
             minLength: 1
@@ -7028,7 +7027,7 @@ paths:
         '200':
           description: >-
             An <a href="https://docs.helix.q2.com/reference/response-format"
-            target="_blank">envelope</a> whose data node is a fee lookup object.
+            target="_blank">envelope</a> whose data node is a <a href="https://docs.helix.q2.com/docs/fee#feeresult-object" target="_blank">feeResult</a> object.
           content:
             application/json:
               schema:
