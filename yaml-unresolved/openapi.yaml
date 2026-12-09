@@ -365,6 +365,15 @@ paths:
                 accountMinimumBalance:
                   type: number
                   format: decimal
+                  description: >-
+                    To clear this value, use `removeAccountMinimumBalanceAmount`.
+                    Sending `0` does not clear it.
+                removeAccountMinimumBalanceAmount:
+                  type: boolean
+                  description: >-
+                    Set to `true` to clear the account's minimum balance. The
+                    account then uses the product's minimum balance. Cannot be
+                    sent with `accountMinimumBalance`.
       responses:
         '200':
           description: >-
