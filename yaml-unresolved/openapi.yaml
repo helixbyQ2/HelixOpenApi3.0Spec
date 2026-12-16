@@ -5098,7 +5098,6 @@ paths:
               required:
                 - customerId
                 - lastContactDate
-                - lastContctType
               properties:
                 customerId:
                   $ref: '#/components/schemas/HelixId'
@@ -5106,6 +5105,7 @@ paths:
                   $ref: '#/components/schemas/DateTimeProperty'
                 lastContactType:
                   type: string
+                  description: Optional. If omitted, the response returns `Not Provided` as the `lastContactType`.
                   enum:
                     - Log In
                     - Phone
@@ -5113,7 +5113,7 @@ paths:
                     - Chat
       responses:
         '200':
-          description: The `customerId`, `lastContactDate`, and `lastContactType`
+          description: The `customerId`, `lastContactDate`, and `lastContactType`. `lastContactType` is `Not Provided` when the request omits it.
           content:
             application/json:
               schema:
